@@ -53,10 +53,10 @@ def lsd_UnscentedKalmanFilter(data, window_size, observation_functions_type=None
     smoothed_feature = []
     if observation_functions_type == "sigmoid":
         def measurement_function(x, w):
-            return np.arctanh(x / (5 * 10 ** 7)) * 10 ** 7 + w
+            return np.arctanh(x )  + w
 
         def measurement_function_oly_x(x):
-            return np.arctanh(x / (5 * 10 ** 7)) * 10 ** 7
+            return np.arctanh(x ) 
     else:
         measurement_function = None
     for i_window in range(window_num + 1):

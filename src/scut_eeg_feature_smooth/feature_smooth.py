@@ -47,16 +47,16 @@ def lsd_KalmanFilter(data, window_size):
 
 
 
-def lsd_UnscentedKalmanFilter(data, window_size, observation_functions_type=None):
+def nsd_UnscentedKalmanFilter(data, window_size, observation_functions_type=None, alpha=1, beta=1):
 
     window_num = data.shape[0] // window_size
     smoothed_feature = []
     if observation_functions_type == "sigmoid":
         def measurement_function(x, w):
-            return np.arctanh(x )  + w
+            return beta*np.arctanh(alpha*x)  + w
 
         def measurement_function_oly_x(x):
-            return np.arctanh(x ) 
+            return beta*np.arctanh(alpha*x)
     else:
         measurement_function = None
     for i_window in range(window_num + 1):
@@ -77,7 +77,6 @@ def lsd_UnscentedKalmanFilter(data, window_size, observation_functions_type=None
             initial_state_mean = np.mean(data_window)
         initial_state_covariance = 1
         kf = UnscentedKalmanFilter(
-
             observation_functions=measurement_function,
             transition_covariance=transition_covariance,
             observation_covariance=observation_covariance,
@@ -91,7 +90,7 @@ def lsd_UnscentedKalmanFilter(data, window_size, observation_functions_type=None
     return smoothed_feature
 
 
-def feature_smooth(data, smooth_type="lds", window_size=10):
+def feature_smooth(data, smooth_type="lds", window_size=10, alpha=1, beta=1):
     """
     Args:
         refernce
@@ -127,8 +126,8 @@ def feature_smooth(data, smooth_type="lds", window_size=10):
             #     smoothed_data[:, i_channel, i_feature] = lsd_UnscentedKalmanFilter(data[:, i_channel, i_feature],
             #                                                                             window_size)
             elif smooth_type == "NDS-UKF":
-                smoothed_data[:, i_channel, i_feature] = lsd_UnscentedKalmanFilter(data[:, i_channel, i_feature],
-                                                                                        window_size, "sigmoid")
+                smoothed_data[:, i_channel, i_feature] = nsd_UnscentedKalmanFilter(data[:, i_channel, i_feature],
+                    window_size, "sigmoid", alpha=alpha, beta=beta)
             else:
                 raise ValueError(f"smooth_type of {smooth_type}  does not exist")
     return smoothed_data

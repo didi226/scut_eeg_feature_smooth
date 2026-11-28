@@ -50,11 +50,11 @@ if __name__ == '__main__':
         print(data_type, "intra_subject_new_acc", np.mean(data["intra_subject_new_acc" + data_type]),
               np.std(data["intra_subject_new_acc" + data_type]))
     for data_type in file_list_name:
-        t_value, p_value = stats.ttest_rel(data["intra_subject_acc" + data_type], data["intra_subject_acc" + 'original_data.npy'], alternative = "greater")
+        t_value, p_value = stats.ttest_rel(data["intra_subject_acc" + data_type], data["intra_subject_acc" + 'original_data.npy'])
         print("intra_subject_", data_type,t_value, p_value)
-        t_value, p_value = stats.ttest_rel(data["inter_subject_acc" + data_type], data["inter_subject_acc" + 'original_data.npy'], alternative = "greater")
+        t_value, p_value = stats.ttest_rel(data["inter_subject_acc" + data_type], data["inter_subject_acc" + 'original_data.npy'])
         print("inter_subject_acc", data_type, t_value, p_value)
-        t_value, p_value = stats.ttest_rel(data["intra_subject_new_acc" + data_type], data["intra_subject_new_acc" + 'original_data.npy'], alternative = "greater")
+        t_value, p_value = stats.ttest_rel(data["intra_subject_new_acc" + data_type], data["intra_subject_new_acc" + 'original_data.npy'])
         print("intra_subject_new_acc", data_type, t_value, p_value)
     new_file_list_name = ['Original Feature','Moving-Average Filter Feature','LDS-KF Feature','NLDS-UKF Feature']
 
